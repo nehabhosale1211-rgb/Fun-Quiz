@@ -1,0 +1,194 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #100d20, #21133b, #111426);
+    color: white;
+    padding: 25px 15px;
+}
+
+header {
+    text-align: center;
+    margin: 15px 0 35px;
+}
+
+header h1 {
+    font-size: 42px;
+    letter-spacing: 4px;
+    color: white;
+}
+
+header h1 span {
+    color: #bd83ff;
+}
+
+header p {
+    color: #c5b8dc;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+}
+
+#q1 {
+    display: block;
+}
+
+.screen:target {
+    display: block;
+}
+
+body:has(.screen:target) #q1:not(:target) {
+    display: none;
+}
+
+.quiz-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #6c4a9c;
+    border-radius: 20px;
+    background: rgba(34, 25, 57, 0.96);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.round {
+    color: #d6aaff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.progress {
+    color: #aaa0bd;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.quiz-card h2 {
+    font-size: 24px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.answer {
+    display: block;
+    padding: 16px 18px;
+    border: 2px solid #51436d;
+    border-radius: 12px;
+    background: #302644;
+    cursor: pointer;
+    color: #f5f0ff;
+    transition: 0.25s;
+}
+
+.answer:hover {
+    border-color: #bd83ff;
+    background: #413257;
+    transform: translateY(-2px);
+}
+
+.answer input {
+    margin-right: 12px;
+    accent-color: #bd83ff;
+}
+
+/* Reveal the correct answer after any answer is selected */
+.quiz-card:has(.answer input:checked) .answer.correct {
+    background: #126b3b;
+    border-color: #36e98a;
+    color: white;
+}
+
+/* Show a selected wrong answer in red */
+.quiz-card:has(.answer input:checked) .answer:has(input:checked):not(.correct) {
+    background: #8d292e;
+    border-color: #ff626b;
+    color: white;
+}
+
+.next {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 14px 28px;
+    background: linear-gradient(90deg, #9348df, #bd72ff);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.next:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px #8d4bc9;
+}
+
+.finish-card {
+    text-align: center;
+    padding: 50px 30px;
+}
+
+.trophy {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.finish-card h2 {
+    font-size: 35px;
+    color: #d6aaff;
+}
+
+.finish-card p {
+    color: #d2c6e5;
+    line-height: 1.7;
+}
+
+.finish-text {
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 45px;
+    color: #9788ad;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .quiz-card {
+        padding: 22px 17px;
+    }
+
+    .quiz-card h2 {
+        font-size: 20px;
+    }
+
+    .answer {
+        padding: 14px;
+    }
+}
